@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Wishlist Aggregator",
+  "version": "1.0.0",
+  "description": "Add products to your wishlist from any e-commerce site",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": [
+    "*://*.amazon.in/*",
+    "*://*.amazon.com/*",
+    "*://*.flipkart.com/*",
+    "*://*.myntra.com/*",
+    "*://*.ajio.com/*",
+    "*://*.nykaa.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*.amazon.in/*", "*://*.amazon.com/*"],
+      "js": ["src/content-scripts/amazon.ts"]
+    },
+    {
+      "matches": ["*://*.flipkart.com/*"],
+      "js": ["src/content-scripts/flipkart.ts"]
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "Add to Wishlist"
+  },
+  "background": {
+    "service_worker": "src/background/background.ts",
+    "type": "module"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}
